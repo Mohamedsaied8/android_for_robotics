@@ -1,0 +1,19 @@
+android_app_import {
+    name: "RCNavigation",
+    apk: "RCNavigator.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: ["default-permissions-rcnavigator.xml"],
+}
+
+prebuilt_etc {
+    name: "default-permissions-rcnavigator.xml",
+    src: "default-permissions-rcnavigator.xml",
+    sub_dir: "default-permissions",
+    system_ext_specific: true,
+}

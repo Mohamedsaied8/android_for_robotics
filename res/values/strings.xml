@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RC Navigator</string>
+    <string name="hint_parked">Long-press the map to pick a destination</string>
+    <string name="hint_driving">Destination entry is disabled while driving</string>
+    <string name="waiting_fix">Waiting for GPS fix…</string>
+</resources>
