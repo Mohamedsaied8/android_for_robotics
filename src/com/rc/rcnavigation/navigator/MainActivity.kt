@@ -15,6 +15,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.os.Bundle
 import android.os.SystemClock
+import android.os.SystemProperties
 import android.app.Activity
 import android.widget.TextView
 import kotlinx.coroutines.MainScope
@@ -35,7 +36,10 @@ import org.maplibre.geojson.Point
 
 class MainActivity : Activity() {
     private val scope = MainScope()
-    private val osrm = OsrmClient(BuildConfig.OSRM_URL)
+    // OSRM server: `adb shell setprop persist.rc.osrm_url http://<host>:5000` overrides res/values/strings.xml.
+    private val osrm by lazy {
+        OsrmClient(SystemProperties.get("persist.rc.osrm_url", "").ifBlank { getString(R.string.osrm_url) })
+    }
     private lateinit var mapView: MapView
     private lateinit var banner: TextView
     private lateinit var speedView: TextView
@@ -65,7 +69,8 @@ class MainActivity : Activity() {
 
     @SuppressLint("MissingPermission")
     private fun start() {
-        val signals = CarSignals(Car.createCar(this), getSystemService(LocationManager::class.java))
+        val car = Car.createCar(this) ?: return   // car service not ready
+        val signals = CarSignals(car, getSystemService(LocationManager::class.java))
         mapView.getMapAsync { m ->
             map = m
             m.setStyle(Style.Builder().fromUri(STYLE_URL)) { style ->

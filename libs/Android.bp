@@ -1,0 +1,64 @@
+// Third-party libraries for RCNavigation that AOSP doesn't ship.
+// Versions, licenses and maintainers: see README.md in this directory.
+
+android_library_import {
+    name: "rc-maplibre-android-sdk-opengl",
+    aars: ["android-sdk-opengl-13.7.1.aar"],
+    extract_jni: true,
+    sdk_version: "current",
+    static_libs: [
+        "rc-maplibre-android-sdk-geojson",
+        "rc-maplibre-android-sdk-turf",
+        "rc-maplibre-android-gestures",
+        "rc-okhttp4",
+        "rc-timber",
+        "androidx.annotation_annotation",
+        "androidx.fragment_fragment",
+        "androidx.interpolator_interpolator",
+        "kotlin-stdlib",
+        "kotlinx_coroutines",
+    ],
+}
+
+android_library_import {
+    name: "rc-maplibre-android-gestures",
+    aars: ["maplibre-android-gestures-0.0.4.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "androidx.annotation_annotation",
+        "androidx.core_core-ktx",
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "rc-timber",
+    aars: ["timber-5.0.1.aar"],
+    sdk_version: "current",
+    static_libs: ["kotlin-stdlib"],
+}
+
+java_import {
+    name: "rc-maplibre-android-sdk-geojson",
+    jars: ["android-sdk-geojson-6.0.1.jar"],
+    sdk_version: "current",
+    static_libs: ["gson"],
+}
+
+java_import {
+    name: "rc-maplibre-android-sdk-turf",
+    jars: ["android-sdk-turf-6.0.1.jar"],
+    sdk_version: "current",
+    static_libs: ["rc-maplibre-android-sdk-geojson"],
+}
+
+java_import {
+    name: "rc-okhttp4",
+    jars: ["okhttp-4.12.0.jar"],
+    sdk_version: "current",
+    static_libs: [
+        "okio-lib",
+        "kotlin-stdlib",
+        "kotlin-stdlib-jdk8",
+    ],
+}
