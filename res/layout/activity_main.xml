@@ -2,7 +2,8 @@
 <!-- Robotics Corner - Automotive GPS Navigation Project (Android 17) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
     <org.maplibre.android.maps.MapView
         android:id="@+id/map"
@@ -28,6 +29,7 @@
         android:layout_margin="24dp"
         android:background="#CC95001A"
         android:padding="16dp"
+        android:text="@string/speed_zero"
         android:textColor="#FFFFFF"
         android:textSize="34sp" />
 

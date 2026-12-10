@@ -22,6 +22,8 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.maplibre.android.MapLibre
+import org.maplibre.android.camera.CameraUpdateFactory
+import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.location.LocationComponentActivationOptions
 import org.maplibre.android.location.modes.CameraMode
 import org.maplibre.android.location.modes.RenderMode
@@ -103,9 +105,14 @@ class MainActivity : Activity() {
     }
 
     private fun onPosition(fix: Location) {
+        val firstFix = here == null
         here = fix
         map?.locationComponent?.forceLocationUpdate(fix)
-        val state = engine?.update(LatLon(fix.latitude, fix.longitude)) ?: return
+        if (firstFix) {   // jump from world view to street level once we know where we are
+            map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(fix.latitude, fix.longitude), 15.0))
+        }
+        val state = engine?.update(LatLon(fix.latitude, fix.longitude))
+        if (state == null) { banner.setText(R.string.gps_ready); return }
         banner.text = when {
             state.arrived -> "You have arrived"
             else -> "${state.instruction}\nin ${state.distanceToManeuverM.toInt()} m" +
