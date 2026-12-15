@@ -52,7 +52,7 @@ class CarSignals(private val car: Car, private val locations: LocationManager) {
         fun allowed(r: CarUxRestrictions) = !r.isRequiresDistractionOptimization ||
             (r.activeRestrictions and CarUxRestrictions.UX_RESTRICTIONS_NO_KEYBOARD) == 0
         uxr.registerListener { trySend(allowed(it)) }
-        trySend(allowed(uxr.currentCarUxRestrictions))
+        uxr.currentCarUxRestrictions?.let { trySend(allowed(it)) }
         awaitClose { uxr.unregisterListener() }
     }
 }

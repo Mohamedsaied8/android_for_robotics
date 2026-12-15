@@ -1,13 +1,31 @@
-android_app_import {
+// RC Navigator, built from source as a privileged system_ext app.
+
+android_app {
     name: "RCNavigation",
-    apk: "RCNavigator.apk",
-    presigned: true,
-    preprocessed: true,
+    srcs: ["src/**/*.kt"],
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["res"],
+
+    platform_apis: true,
+    certificate: "platform",
     privileged: true,
     system_ext_specific: true,
+    use_embedded_native_libs: true,
     dex_preopt: {
         enabled: false,
     },
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+
+    libs: ["android.car"],
+    static_libs: [
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "kotlinx_coroutines_android",
+        "rc-maplibre-android-sdk-opengl",
+    ],
+
     required: ["default-permissions-rcnavigator.xml"],
 }
 

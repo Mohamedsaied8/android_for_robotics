@@ -1,0 +1,15 @@
+$ adb shell pm path com.roboticscorner.navigator
+package:/system_ext/priv-app/RCNavigation/RCNavigation.apk
+
+$ adb shell dumpsys package com.roboticscorner.navigator | grep -oE "(FINE_LOCATION|CAR_SPEED): granted=true" | sort -u
+CAR_SPEED: granted=true
+FINE_LOCATION: granted=true
+
+$ adb shell dumpsys activity activities | grep topResumedActivity
+topResumedActivity=ActivityRecord{108373797 u10 com.roboticscorner.navigator/.MainActivity t1000019}
+
+$ adb shell pidof com.roboticscorner.navigator
+2938
+
+$ adb shell getprop persist.rc.osrm_url
+https://router.project-osrm.org

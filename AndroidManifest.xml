@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Robotics Corner - Automotive GPS Navigation Project (Android 17) -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.roboticscorner.navigator">
 
     <uses-feature android:name="android.hardware.type.automotive" android:required="true" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
@@ -22,7 +23,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.CAR_LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="com.android.car.distraction.distractionOptimized" android:value="true" />
+            <meta-data android:name="distractionOptimized" android:value="true" />
         </activity>
     </application>
 </manifest>

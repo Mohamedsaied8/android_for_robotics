@@ -1,0 +1,13 @@
+# R8 rules for RCNavigation.
+# A prebuilt library keeps EnclosingMethod, which R8 rejects without InnerClasses.
+-keepattributes InnerClasses,EnclosingMethod,Signature,*Annotation*
+
+# MapLibre native code (libmaplibre.so) calls back into these classes by name.
+-keep class org.maplibre.** { *; }
+-keep class okhttp3.** { *; }
+-dontwarn org.maplibre.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
